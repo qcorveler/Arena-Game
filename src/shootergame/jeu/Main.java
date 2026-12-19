@@ -88,7 +88,6 @@ public class Main {
 		Main.fenetre.setSize(960, 740); // Size
 		Main.fenetre.setLocationRelativeTo(null);
 		Main.fenetre.setResizable(false); // On ne permet pas de redimensionner la fenêtre psq le BG ne s'adaptera pas
-		Main.fenetre.setAlwaysOnTop(true); // Permet à la fenêtre d'être toujours au FG (même si on clique derrière)
 
 		//Instanciation du menu
 		Main.menu1 = new Menu1();

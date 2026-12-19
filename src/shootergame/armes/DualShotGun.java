@@ -16,7 +16,7 @@ public class DualShotGun extends Arme {
 	private static final int xB = 57, yB = 45;				// Position de la balle dans l'image
 
 	public DualShotGun(Shooter shooter) {
-		super("DualShotGun", shooter);
+		super("DualShotgun", shooter);
 
 		super.dmg = 55;
 

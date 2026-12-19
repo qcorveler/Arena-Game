@@ -1,0 +1,37 @@
+name: Packages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            label: macos
+          - os: windows-latest
+            label: windows
+          - os: ubuntu-latest
+            label: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build
+        shell: bash
+        run: ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArenaGame-${{ matrix.label }}
+          path: dist/ArenaGame-*.zip
+          if-no-files-found: error
